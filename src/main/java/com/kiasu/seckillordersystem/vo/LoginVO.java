@@ -1,0 +1,13 @@
+package com.kiasu.seckillordersystem.vo;
+
+import lombok.Data;
+
+@Data
+public class LoginVO {
+
+    private Long userId;
+
+    private String username;
+
+    private String token;
+}

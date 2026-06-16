@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kiasu.seckillordersystem.mapper.OrderMapper">
+
+    <insert id="insert"
+            parameterType="com.kiasu.seckillordersystem.entity.Order"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO orders (
+            order_no,
+            user_id,
+            total_amount,
+            status
+        )
+        VALUES (
+            #{orderNo},
+            #{userId},
+            #{totalAmount},
+            #{status}
+        )
+    </insert>
+
+    <select id="selectById" resultType="com.kiasu.seckillordersystem.entity.Order">
+        SELECT
+            id,
+            order_no,
+            user_id,
+            total_amount,
+            status,
+            created_at,
+            updated_at
+        FROM orders
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultType="com.kiasu.seckillordersystem.entity.Order">
+        SELECT
+            id,
+            order_no,
+            user_id,
+            total_amount,
+            status,
+            created_at,
+            updated_at
+        FROM orders
+        WHERE user_id = #{userId}
+        ORDER BY id DESC
+    </select>
+
+</mapper>
